@@ -1,12 +1,12 @@
 import { Router } from "express";
-import { adminRouter } from "./admin.js";
-import { userRouter } from "./user.js";
-import { spaceRouter } from "./space.js";
+import { adminRouter } from "./adminRoutes.js";
+import { userRouter } from "./userRoute.js";
+import { spaceRouter } from "./spaceRoutes.js";
 import {
   signInSchema,
   signUpSchema,
-} from "../../types/index.js";
-import { prisma } from "@repo/db/prisma.js";
+} from "../../types/schema.js";
+import { prisma } from "@repo/db/prisma";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken"
 import { JWT_PASSWORD } from "../../config.js";
@@ -100,7 +100,7 @@ router.post("/signin", async (req, res) => {
 
 // get all elements
 router.get("/elements", (req, res) => {
-
+    
 })
 
 //get all available avatars

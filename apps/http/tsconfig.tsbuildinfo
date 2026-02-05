@@ -1,1 +1,1 @@
-{"root":["./src/config.ts","./src/index.ts","./src/middleware/admin.ts","./src/middleware/user.ts","./src/routes/v1/admin.ts","./src/routes/v1/index.ts","./src/routes/v1/space.ts","./src/routes/v1/user.ts","./src/types/index.ts"],"version":"5.9.3"}
+{"root":["./src/config.ts","./src/index.ts","./src/middleware/adminmiddleware.ts","./src/middleware/usermiddleware.ts","./src/routes/v1/adminroutes.ts","./src/routes/v1/index.ts","./src/routes/v1/spaceroutes.ts","./src/routes/v1/userroute.ts","./src/types/schema.ts"],"version":"5.9.3"}

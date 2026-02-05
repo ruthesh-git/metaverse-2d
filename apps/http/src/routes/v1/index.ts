@@ -99,13 +99,27 @@ router.post("/signin", async (req, res) => {
 })
 
 // get all elements
-router.get("/elements", (req, res) => {
-    
+router.get("/elements", async (req, res) => {
+    const elements = await prisma.element.findMany()
+    res.json({elements : elements.map(e => ({
+        id: e.id,
+        imageUrl: e.imageUrl,
+        width: e.width,
+        height: e.height,
+        static: e.static,
+    }))});
 })
 
 //get all available avatars
 router.get("/avatars", (req, res) => {
-
+    const avatars = prisma.avatar.findMany({
+        select: {
+            id: true,
+            name: true,
+            imageUrl: true,
+        }
+    })
+    res.json(avatars);
 })
 
 router.use("/admin", adminRouter)

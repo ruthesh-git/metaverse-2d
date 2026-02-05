@@ -12,6 +12,7 @@ export const adminMiddleware = (req : Request, res : Response, next : NextFuncti
     try {
         const decoded = jwt.verify(token, JWT_PASSWORD) as {role : string , userId : string}
         req.userId = decoded.userId;
+        req.role = decoded.role === "Admin" ? "Admin" : "User";
         if (decoded.role !== "Admin") {
             return res.status(401).json({ "message": "Unauthorized" });
         }

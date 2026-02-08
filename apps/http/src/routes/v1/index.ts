@@ -91,7 +91,7 @@ router.post("/signin", async (req, res) => {
             role: user.role
         }, JWT_PASSWORD);
 
-        return res.status(200).json(token)
+        return res.status(200).json({ token });
 
     } catch (error) {
 
@@ -111,15 +111,20 @@ router.get("/elements", async (req, res) => {
 })
 
 //get all available avatars
-router.get("/avatars", (req, res) => {
-    const avatars = prisma.avatar.findMany({
-        select: {
-            id: true,
-            name: true,
-            imageUrl: true,
-        }
-    })
-    res.json(avatars);
+router.get("/avatars", async (req, res) => {
+    try {
+        const avatars = await prisma.avatar.findMany({  // Add await here
+            select: {
+                id: true,
+                name: true,
+                imageUrl: true,
+            }
+        })
+        res.json({ avatars });
+    } catch (error) {
+        console.error("Get avatars error:", error);
+        res.status(500).json({ message: "Internal server error" });
+    }
 })
 
 router.use("/admin", adminRouter)

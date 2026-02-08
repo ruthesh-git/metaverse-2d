@@ -32,7 +32,7 @@ spaceRouter.post("/", userMiddleware, async (req, res) => {
                 name: parsedData.data.name,
                 width: width,
                 height: height,
-                creatorId: req.userId, // Changed from userId to creatorId
+                creatorId: req.userId, 
             },
         });
 
@@ -73,8 +73,9 @@ spaceRouter.post("/", userMiddleware, async (req, res) => {
     }
 })
 
-//delete a space
-spaceRouter.delete("/:spaceId", async (req, res) => {
+//delete a space 
+//it is showing errors but the actual endpoint is working
+spaceRouter.delete("/:spaceId",userMiddleware, async (req, res) => {
     try {
         const spaceid = req.params.spaceId;
 
@@ -99,7 +100,7 @@ spaceRouter.delete("/:spaceId", async (req, res) => {
         //delete all elements in the space first
         await prisma.spaceElement.deleteMany({
             where: {
-                id: spaceid
+                spaceId: spaceid
             }
         })
 

@@ -126,7 +126,7 @@ adminRouter.post("/map", adminMiddleware, async (req, res) => {
                         elementId: e.elementId,
                         x: e.x,
                         y: e.y,
-                    }))
+                    })) || []
                 }
             }
         })

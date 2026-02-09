@@ -22,7 +22,7 @@ router.post("/signup", async (req, res) => {
             res.status(400).json({ "message": "validation error" })
             return
         }
-        const existingUser = await prisma.user.findUnique({
+        const existingUser = await prisma.user.findFirst({
             where: {
                 username: parsedData.data.username
             }

@@ -77,7 +77,7 @@ spaceRouter.post("/", userMiddleware, async (req, res) => {
 //it is showing errors but the actual endpoint is working
 spaceRouter.delete("/:spaceId",userMiddleware, async (req, res) => {
     try {
-        const spaceid = req.params.spaceId;
+        const spaceid = req.params.spaceId as string;
 
         if (!req.userId) {
             return res.status(401).json({ message: "Not authenticated" });
